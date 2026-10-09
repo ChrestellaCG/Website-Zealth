@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Zealth</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    
+</head>
+
+<body class="login-page">
+
+    <main class="login-container">
+        <section class="login-card">
+
+            <div class="login-logo">
+                <img src="Logo Z Health.png" alt="Logo Zealth">
+            </div>
+
+            <h1>Selamat Datang</h1>
+            <p class="login-subtitle">
+                Masuk ke akun Zealth Anda
+            </p>
+
+            <form id="loginForm" class="login-form">
+
+                <div class="kotak-input">
+                    <label for="loginRole">Login Sebagai</label>
+                    <select id="loginRole" required>
+                        <option value="">Pilih jenis akun</option>
+                        <option value="dokter">Dokter</option>
+                        <option value="admin">Admin</option>
+                        <option value="pengguna">Pengguna</option>
+                    </select>
+                </div>
+
+                <div class="kotak-input">
+                    <label for="loginEmail">Email</label>
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="Masukkan email terdaftar"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="kotak-input">
+                    <label for="loginPassword">Password</label>
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Masukkan password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <p id="loginError"
+                   class="login-error"
+                   role="alert"
+                   aria-live="polite"></p>
+
+                <button type="submit"
+                        class="tombol-hijau login-button">
+                    Login
+                </button>
+
+            </form>
+
+        </section>
+    </main>
+
+</body>
+</html>

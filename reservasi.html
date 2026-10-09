@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Reservasi</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <script>
+    if (sessionStorage.getItem("zealthLogin") !== "true") {
+        window.location.replace("login.html");
+    }
+</script>
+</head>
+
+<body>
+
+
+<header>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="Logo Z Health.png">
+            <h2>Zealth</h2>
+        </div>
+
+        <input type="checkbox" id="navToggle" class="nav-toggle">
+
+        <label for="navToggle" class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <ul class="menu">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="service.html">Layanan</a></li>
+            <li><a href="doctor.html">Dokter</a></li>
+            <li><a href="about.html">Pusat Informasi</a></li>               
+            <li><a href="reservasi.html">List Reservasi</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- MAIN -->
+<main class="doctor-page">
+
+    <section>
+        <h2 style="color:#2e4f4f; margin-bottom:20px;">Data Reservasi Pasien</h2>
+    </section>
+
+    <section>
+        <table id="tabelReservasi" style="width:100%; background:white; border-radius:10px; overflow:hidden;">
+            <thead style="background:#6bbf9f; color:white;">
+                <tr>
+                    <th>Nama</th>
+                    <th>Dokter</th>
+                    <th>Lokasi</th>
+                    <th>Tanggal</th>
+                    <th>Waktu</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </section>
+
+</main>
+<!-- Bagian Footer -->
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <div class="logo">
+                    <img src="logo final bos.png">
+                </div>
+                <p>Platform konsultasi kesehatan terpercaya untuk Anda dan keluarga.<br>Akses mudah ke dokter profesional kapan saja.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Layanan</h3>
+                <ul>
+                    <li><a href="service.html#reservasi">Isi Resevasi</a></li>
+                    <li><a href="service.html#panduan">Panduan Pengguna</a></li>
+                    <li><a href="reservasi.html">Lihat Pasien</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Perusahaan</h3>
+                <ul>
+                    <li><a href="about.html">Tentang Kami</a></li>
+                    <li><a href="index.html#insurance">Mitra Asuransi</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Hubungi Kami</h3>
+                <p>📍 Jl.Genz No. 123, Medan Petisah</p>
+                <p>📞 +62 21 1234 5678</p>
+                <p>✉️ info@z-health.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Z-Health. Semua hak cipta dilindungi.</p>
+        </div>
+    </footer>
+</body>
+</html>

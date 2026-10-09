@@ -1,0 +1,214 @@
+<!-- TAMPILAN TENTANG KAMI -->
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Zealth</title>
+    <script>
+    if (sessionStorage.getItem("zealthLogin") !== "true") {
+        window.location.replace("login.html");
+    }
+</script>
+</head>
+<body>
+    <!-- tampilan awal -->
+    <header>
+        <nav class="navbar">
+
+            <!-- Logo -->
+            <div class="logo">
+                <img src="Logo Z Health.png" alt="Logo">
+                <h2>Zealth</h2>
+            </div>
+
+            <!-- Checkbox Toggle -->
+            <input type="checkbox" id="navToggle" class="nav-toggle">
+
+            <!-- Hamburger -->
+            <label for="navToggle" class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+
+            <!-- Menu -->
+            <ul class="menu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="service.html">Layanan</a></li>
+                <li><a href="doctor.html">Dokter</a></li>
+                <li><a href="about.html">Pusat Informasi </a></li>
+                <li><a href="reservasi.html">List Reservasi</a></li>
+            </ul>
+
+        </nav>
+
+</div>
+    <div class = "about-head">
+     <h1 style="color:#2e4f4f ;">Dashboard Operasional Sistem</h1>
+     <p style="font-family: 'Times New Roman', Times, serif; color:#2e4f4f ;"><br><strong>Dashboard Informasi Cara Kerja Website</strong></p>
+    </div>
+    </header>
+
+<!-- section pusat infromasi -->
+ <main>
+<section class="about-section">
+    <div class="about-grid">
+        <div class="about-text">
+            <div class = 'about-card-us'>
+            <h2 class = 'about-text h2'>Pusat Informasi Admin Zealth</h2>
+            </div>
+            <p style="font-family:Georgia, 'Times New Roman', Times, serif;font-size: 20px;">
+                Halaman ini digunakan sebagai pusat informasi bagi administrator sistem <strong>Zealth</strong> dalam mengelola data pasien, dokter, reservasi, dan layanan kesehatan digital. Admin dapat menggunakan informasi pada halaman ini sebagai panduan operasional harian.
+            </p>
+            <p style="font-family:Georgia, 'Times New Roman', Times, serif;font-size: 20px;"> <br>Melalui <strong>Zealth</strong>, admin dapat membantu pengguna melakukan reservasi dengan mudah hanya dengan 3 langkah            </p>
+        </div>
+
+        <div class="about-image">
+            <img src="tampilan1.png">
+        </div>
+    </div>
+</section>
+
+<!-- section tujuan dan tanggung jaawb -->
+<section class = 'vision-mission'>
+    <div class = 'about-card'>
+    <div class = 'about-text-visi'>
+        <h2 class = "about-text"> Tujuan sistem admin</h2>
+        <p style="color: rgb(210, 205, 205);font-size:26px; text-align: center; font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        ">Memastikan seluruh proses reservasi dokter berjalan lancar, akurat, dan efisien sehingga pasien memperoleh layanan kesehatan terbaik.</p>
+    </div>
+    </div>
+    <div class = 'about-card'>
+    <div class = 'about-text-misi'>
+        <h2 class = 'about-text-visi-misi'>Tanggung jawab admin</h2>
+        <ul style="color: rgb(210, 205, 205);font-size:24px; font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">
+            <li>mengelola data dokter dan pasien</li>
+            <li>membantu pasien melakukan reservasi</li>
+            <li>memantau jadwal praktik dokter dan ketersediaan</li>
+        </ul>
+    </div>
+    </div>
+ </section>
+
+
+ <!-- section keunggulan -->
+ <section class="about-adv">
+    <h2>Cara kerja</h2>
+    <div class = 'adv-grid'>
+        <div class = 'about-card-adv'>
+            <div class ="round-number">1</div>
+            <h3>Buat Data Pasien</h3>
+            <p>Buat data pasien dari form reservasi</p>
+        </div>
+        <div class = 'about-card-adv'>
+            <div class ="round-number">2</div>
+            <h3>Sesuaikan Jadwal</h3>
+            <p>sesuaikan jadwal dokter yang tersedia dengan reservasi yang di inginkan</p>
+        </div>
+        <div class = 'about-card-adv'>
+            <div class ="round-number">3</div>
+            <h3>cek reservasi</h3>
+            <p>Cek apakah reservasi telah berhasil dilakukan</p>
+        </div>
+    </div>
+</section>       
+    
+  <!-- sectiont tim -->
+ <section class = 'about-team'>
+    <h2>List Dokter</h2>
+    <p>Berikut adalah list seluruh dokter yang siap melayani pasien</p>
+
+    <div class = 'about-team-grid'>
+        <div class = 'about-team-card'>
+            <img src = 'Drg Cindy Law.jpeg'>
+            <h4>Drg. Cindy Law,Sp.Kg</h4>
+            <p>Dokter Gigi</p>
+            <p>Jadwal praktek :</p> 
+            <p>Senin : 08.00 - 12.00</p>
+            <p>Rabu : 10.00 - 14.00 </p>
+        </div>
+        <div class = 'about-team-card'>
+            <img src = 'Ken.png'>
+            <h4>Dr. Kenny Gilbert,Sp.Pkk</h4>
+            <p>Dokter Spesialis Kulit dan Kelamin</p>
+            <p>Jadwal praktek </p> 
+            <p>Senin : 09.00 - 11.00 </p>
+            <p>Kamis : 18.00 - 20.00 </p>
+        </div>
+        <div class = 'about-team-card'>
+            <img src = 'chres.png'>
+            <h4>Drg. Chrestella Glacia,Sp.Kg</h4>
+            <p>Dokter Gigi</p>
+            <p>Jadwal praktek : </p>
+            <p>Rabu : 10.00 - 17.00</p> 
+            <p>Jumat : 17.00 - 19.00</p>
+        </div>
+        <div class = 'about-team-card'>
+            <img src = 'Reza Arab.png'>
+            <h4>Dr. Randy Pratama, Sp. OG</h4>
+            <p>Dokter Kandungan</p>
+            <p>Jadwal praktek : </p>
+            <p>Rabu :  12.00 - 18.30</p>
+            <p>Sabtu : 09.00 - 11.00 </p>
+        </div>
+        <div class = 'about-team-card'>
+            <img src = 'Liwen.png'>
+            <h4>Dr. Li Wen,Sp.T.H.T.B.K.L</h4>
+            <p>Dokter Spesialis THT</p>
+            <p>Jadwal praktek :</p>
+            <p>Selasa : 12.00 - 17.30</p> 
+            <p>Kamis : 10.30 - 16.00</p>
+        </div>
+        <div class = 'about-team-card'>
+            <img src = 'zhangwei.png'>
+            <h4>Dr. Zhang Wei,Sp.JP</h4>
+            <p>Dokter Jantung</p>
+            <p>Jadwal praktek :</p>
+            <p>Kamis : 15.00 - 19.00</p> 
+            <p>Jumat : 10.00 - 18.00</p>
+        </div>
+</section>
+ <!-- Bagian Footer -->
+<footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <div class="logo">
+                    <img src="logo final bos.png">
+                </div>
+                <p>Platform konsultasi kesehatan terpercaya untuk Anda dan keluarga.<br>Akses mudah ke dokter profesional kapan saja.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Layanan</h3>
+                <ul>
+                    <li><a href="service.html#reservasi">Isi Resevasi</a></li>
+                    <li><a href="service.html#panduan">Panduan Pengguna</a></li>
+                    <li><a href="reservasi.html">Lihat Pasien</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Perusahaan</h3>
+                <ul>
+                    <li><a href="#">Tentang Kami</a></li>
+                    <li><a href="index.html#insurance">Mitra Asuransi</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Hubungi Kami</h3>
+                <p>📍 Jl.Genz No. 123, Medan Petisah</p>
+                <p>📞 +62 21 1234 5678</p>
+                <p>✉️ info@z-health.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Z-Health. Semua hak cipta dilindungi.</p>
+        </div>
+    </footer>
+    
+</footer>
+ 
+</body>
+</html>
+
+         
