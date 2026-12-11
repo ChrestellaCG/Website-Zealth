@@ -7,6 +7,29 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
+// Fitur reservasi hanya untuk pasien (dokter tidak melakukan reservasi untuk dirinya sendiri).
+// Tambahkan role lain ke daftar ini jika ingin diberi akses.
+const ROLE_BOLEH_RESERVASI = ["pasien"];
+
+function bolehReservasi() {
+    return ROLE_BOLEH_RESERVASI.includes(sessionStorage.getItem("zealthRole"));
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    if (bolehReservasi()) return;
+
+    // Sembunyikan semua tombol/tautan menuju form reservasi
+    document.querySelectorAll(".akses-pasien").forEach(el => { el.style.display = "none"; });
+
+    // Ganti form reservasi dengan keterangan
+    const bagianReservasi = document.querySelector("section#reservasi");
+    if (bagianReservasi) {
+        bagianReservasi.innerHTML = `
+            <h2>Buat Reservasi</h2>
+            <p style="text-align:center;">Fitur reservasi hanya tersedia untuk akun pasien.</p>`;
+    }
+});
+
 // Untuk Searching Dokter Pada Halaman Beranda 
 const doctors = [
     { name: "Drg. Cindy Law", spesialis: "Dokter Gigi", id: "cindy" },
@@ -124,119 +147,90 @@ const jadwalDokter = {
         { klinik:"Klinik Jantung Sehat",hari: 5, mulai: "10:00", selesai: "18:00" }
     ]
 };
-function updateLokasi() {
-    const dokter = document.getElementById("doctorSelect").value;
-    const lokasiSelect = document.getElementById("lokasiSelect");
+const NAMA_HARI = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
 
-    lokasiSelect.innerHTML = `<option value="">-- Pilih Lokasi --</option>`;
-
-    if (!dokter) return;
-
-    const lokasiUnik = [
-        ...new Set(jadwalDokter[dokter].map(j => j.klinik))
-    ];
-
-    lokasiUnik.forEach(lokasi => {
-        lokasiSelect.innerHTML += `
-            <option value="${lokasi}">${lokasi}</option>
-        `;
-    });
+// Ubah "YYYY-MM-DD" menjadi nomor hari (0 = Minggu) tanpa pergeseran zona waktu
+function hariDariTanggal(str) {
+    const [y, m, d] = str.split("-").map(Number);
+    return new Date(y, m - 1, d).getDay();
 }
-document.addEventListener("DOMContentLoaded", () => {
 
+// Jadwal praktik dokter pada tanggal tertentu (null jika tidak praktik)
+function cariJadwal(dokterId, tanggalStr) {
+    if (!dokterId || !tanggalStr || !jadwalDokter[dokterId]) return null;
+    const hari = hariDariTanggal(tanggalStr);
+    return jadwalDokter[dokterId].find(j => j.hari === hari) || null;
+}
+
+// Menyinkronkan dokter -> jadwal -> lokasi praktik -> jam yang bisa dipilih.
+// Lokasi tidak bisa dipilih manual; selalu mengikuti dokter dan tanggal yang dipilih.
+function updateLokasi() {
+    const dokter = document.getElementById("doctorSelect");
+    const lokasi = document.getElementById("lokasiSelect");
+    const tanggal = document.getElementById("tanggalReservasi");
+    const waktu = document.getElementById("waktuReservasi");
+    const info = document.getElementById("infoJadwal");
+    if (!dokter || !lokasi) return;
+
+    // Tanggal yang sudah dipilih dikosongkan jika dokter baru tidak praktik di hari itu
+    if (dokter.value && tanggal && tanggal.value && !cariJadwal(dokter.value, tanggal.value)) {
+        tanggal.value = "";
+    }
+
+    const jadwal = cariJadwal(dokter.value, tanggal ? tanggal.value : "");
+
+    if (info) {
+        info.textContent = dokter.value
+            ? "Jadwal praktik: " + jadwalDokter[dokter.value]
+                .map(j => `${NAMA_HARI[j.hari]} ${j.mulai}-${j.selesai} (${j.klinik})`)
+                .join("; ")
+            : "";
+    }
+
+    lokasi.value = jadwal ? jadwal.klinik : "";
+    lokasi.placeholder = dokter.value
+        ? "Terisi otomatis setelah memilih tanggal"
+        : "Pilih dokter terlebih dahulu";
+
+    // Hanya jam praktik dokter pada lokasi tersebut yang dapat dipilih
+    if (waktu) {
+        Array.from(waktu.options).forEach(opt => {
+            if (!opt.value) return;
+            opt.disabled = !!jadwal && !(opt.value >= jadwal.mulai && opt.value < jadwal.selesai);
+        });
+        if (waktu.selectedOptions[0] && waktu.selectedOptions[0].disabled) waktu.value = "";
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
     const dokter = document.getElementById("doctorSelect");
     const tanggal = document.getElementById("tanggalReservasi");
     const waktu = document.getElementById("waktuReservasi");
-
     if (!dokter || !tanggal || !waktu) return;
 
-    // DEBUG
+    // Tidak boleh memilih tanggal yang sudah lewat
+    const now = new Date();
+    tanggal.min = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+
     tanggal.addEventListener("change", () => {
-
-        const selectedDate = new Date(tanggal.value);
-
-        console.log(selectedDate);
-        console.log("Hari =", selectedDate.getDay());
-
-    });
-
-    // VALIDASI TANGGAL
-    tanggal.addEventListener("change", () => {
-
         if (!dokter.value) {
             alert("Pilih dokter terlebih dahulu");
             tanggal.value = "";
             return;
         }
-
-        const selectedDate = new Date(tanggal.value);
-        const hari = selectedDate.getDay();
-
-        const tersedia = jadwalDokter[dokter.value].some(
-            jadwal => jadwal.hari === hari
-        );
-
-        if (!tersedia) {
+        if (!cariJadwal(dokter.value, tanggal.value)) {
             alert("Jadwal Tidak Tersedia");
             tanggal.value = "";
         }
+        updateLokasi();
     });
 
-});
-// PENYINKRONAN PENEKANAN TOMBOL YANG ADA DI doctor.html dan service.html
-window.addEventListener("DOMContentLoaded", () => {
-    const params = new URLSearchParams(window.location.search);
-    const doctorValue = params.get("doctor");
-    const doctorSelect = document.getElementById("doctorSelect");
-    const locationSelect = document.getElementById("lokasiSelect");
-
-    if (doctorValue && doctorSelect) {
-        doctorSelect.value = doctorValue;
-        updateLokasi();
-        if (locationSelect && jadwalDokter[doctorValue]?.length) {
-            // Pilih lokasi pertama yang terdaftar untuk dokter tersebut.
-            locationSelect.value = jadwalDokter[doctorValue][0].klinik;
-        }
+    // Tombol "Buat Janji" di doctor.html mengirim ?doctor=<id>
+    const doctorValue = new URLSearchParams(window.location.search).get("doctor");
+    if (doctorValue && jadwalDokter[doctorValue]) {
+        dokter.value = doctorValue;
     }
-});
-    // VALIDASI RESERVASI YANG DI INPUT USER
-document.addEventListener("DOMContentLoaded", () => {
-
-    const dokter = document.getElementById("doctorSelect");
-    const lokasi = document.getElementById("lokasiSelect");
-    const tanggal = document.getElementById("tanggalReservasi");
-    const waktu = document.getElementById("waktuReservasi");
-
-    if (!dokter || !lokasi || !tanggal || !waktu) return;
-
-    dokter.addEventListener("change", updateLokasi);
-
-    // CEK RESERVASI YANG DI INPUT USER
-    function cekJadwal() {
-
-        if (!dokter.value || !lokasi.value || !tanggal.value || !waktu.value) return;
-
-        const hari = new Date(tanggal.value).getDay();
-        const jamDipilih = waktu.value;
-
-        const jadwal = jadwalDokter[dokter.value];
-
-        const tersedia = jadwal.some(j => 
-            j.klinik === lokasi.value &&
-            j.hari === hari &&
-            jamDipilih >= j.mulai &&
-            jamDipilih < j.selesai
-        );
-
-        if (!tersedia) {
-            alert("Jadwal Tidak Tersedia");
-            waktu.value = "";
-        }
-    }
-
-    lokasi.addEventListener("change", cekJadwal);
-    tanggal.addEventListener("change", cekJadwal);
-    waktu.addEventListener("change", cekJadwal);
+    updateLokasi();
 });
 
 // Validasi Inputan Nama,Nomor Telepon,NIK
@@ -255,6 +249,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const errorHP = document.getElementById("ErrorHP");
     const errorNIK = document.getElementById("ErrorNIK");
 
+    // Halaman tanpa form reservasi tidak perlu validasi ini
+    if (!nama || !noHP || !nik) return;
+
     // VALIDASI NAMA
     nama.addEventListener("input", () => {
         const regex = /^[A-Za-z\s]+$/;
@@ -270,19 +267,12 @@ document.addEventListener("DOMContentLoaded", () => {
     noHP.addEventListener("input", () => {
         // hapus selain angka
         noHP.value = noHP.value.replace(/\D/g, "");
-        const regex = /^[0-9]+$/;
-
         if (noHP.value.length > 13) {
             noHP.value = noHP.value.slice(0, 13);
         }
 
         if (noHP.value.length < 11) {
             errorHP.innerText = "Nomor telepon anda tidak valid karena harus berkisaran 11-13 angka";
-        } else {
-            errorHP.innerText = "";
-        }
-       if (!regex.test(noHP.value)) {
-            errorHP.innerText = "Masukkan Nomor Telepon dengan Tipe Data yang Tepat!";
         } else {
             errorHP.innerText = "";
         }
@@ -315,6 +305,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     form.addEventListener("submit", function (e) {
         e.preventDefault();
+
+        if (!bolehReservasi()) {
+            alert("Fitur reservasi hanya tersedia untuk akun pasien.");
+            return;
+        }
 
         const dokterSelect = document.getElementById("doctorSelect");
         const lokasiSelect = document.getElementById("lokasiSelect");
@@ -387,7 +382,7 @@ document.addEventListener("DOMContentLoaded", () => {
             actionContainer.className = "aksi-reservasi";
 
             const editButton = document.createElement("button");
-            editButton.textContent = "Edit";
+            editButton.textContent = "Ubah";
             editButton.type = "button";
             editButton.className = "btn-edit";
             editButton.onclick = () => editData(index);
@@ -469,16 +464,17 @@ row.appendChild(actionCell);
    LOGIN ZEALTH
 ============================= */
 
-const akunAdminZealth = {
-    email: "zealthadmin01.hospital@gmail.com",
-    password: "HosAdm01",
-    role: "admin"
-};
+// Daftar akun terdaftar. Role ditentukan dari data akun, bukan dipilih di halaman login.
+// Akun pasien dan dokter di bawah ini hanya akun demo untuk pengujian.
+const daftarAkunZealth = [
+    { email: "zealthadmin01.hospital@gmail.com", password: "HosAdm01", role: "admin" },
+    { email: "pasien.demo@zealth.com", password: "Pasien01", role: "pasien" },
+    { email: "dokter.demo@zealth.com", password: "Dokter01", role: "dokter" }
+];
 
 function handleLogin(e) {
     e.preventDefault();
 
-    const role = document.getElementById("loginRole").value;
     const email = document.getElementById("loginEmail")
         .value.trim().toLowerCase();
     const password = document.getElementById("loginPassword").value;
@@ -486,39 +482,27 @@ function handleLogin(e) {
 
     error.textContent = "";
 
-    // Validasi pilihan jenis akun
-    if (!role) {
-        error.textContent = "Silakan pilih jenis akun terlebih dahulu.";
-        return;
-    }
-
-    // Akun demo yang terdaftar saat ini hanya Admin
-    if (role !== akunAdminZealth.role) {
-        error.textContent =
-            "Akun untuk jenis pengguna ini belum tersedia.";
-        return;
-    }
-
     // Periksa apakah email terdaftar
-    if (email !== akunAdminZealth.email) {
+    const akun = daftarAkunZealth.find(a => a.email.toLowerCase() === email);
+    if (!akun) {
         error.textContent =
-            "email tidak terdaftar, silakan datang ke rumah sakit terdekat untuk mendaftar";
+            "Email tidak terdaftar, silakan datang ke rumah sakit terdekat untuk mendaftar.";
         return;
     }
 
-    // Email terdaftar, periksa password
-    if (password !== akunAdminZealth.password) {
-        error.textContent = "password/email salah";
+    // Email terdaftar, periksa kata sandi
+    if (password !== akun.password) {
+        error.textContent = "Email atau kata sandi salah.";
         return;
     }
 
-    // Login berhasil
+    // Login berhasil: role diambil dari data akun
     sessionStorage.setItem("zealthLogin", "true");
-    sessionStorage.setItem("zealthUser", akunAdminZealth.email);
-    sessionStorage.setItem("zealthRole", "admin");
+    sessionStorage.setItem("zealthUser", akun.email);
+    sessionStorage.setItem("zealthRole", akun.role);
 
-    // Arahkan Admin ke halaman pusat informasi
-    window.location.href = "about.html";
+    // Admin ke pusat informasi, role lain ke beranda
+    window.location.href = akun.role === "admin" ? "about.html" : "index.html";
 }
 
 

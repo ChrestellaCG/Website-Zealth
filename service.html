@@ -34,7 +34,7 @@
                 <li><a href="service.html">Layanan</a></li>
                 <li><a href="doctor.html">Dokter</a></li>
                 <li><a href="about.html">Pusat Informasi </a></li>
-                <li><a href="reservasi.html">List Reservasi</a></li>
+                <li><a href="reservasi.html">Daftar Reservasi</a></li>
             </ul>
 
         </nav>
@@ -48,12 +48,12 @@
 
         <section class="bagian-kartu">
             <div class="baris-kartu">
-                <div class="kotak-layanan">
+                <div class="kotak-layanan akses-pasien">
                     <div class="lingkaran-gambar">
                         <a href="#reservasi"><img src="janji_temu.png" alt="Buat Reservasi"></a>
                     </div>
                     <h3>Buat Reservasi</h3>
-                    <p>Janji temu dengan dokter secara online dengan mudah dan cepat</p>
+                    <p>Janji temu dengan dokter secara daring dengan mudah dan cepat</p>
                 </div>
                 <div class="kotak-layanan">
                     <div class="lingkaran-gambar">
@@ -66,7 +66,7 @@
                     <div class="lingkaran-gambar">
                         <a href="reservasi.html#tabelReservasi"><img src="Data_Pasien.png"alt="Lihat Pasien"></a>
                     </div>
-                    <h3>Lihat Pasien<h3>
+                    <h3>Lihat Pasien</h3>
                     <p>Melihat Data Pasien yang sudah melakukan reservasi</p>
                 </div>
             </div>
@@ -77,6 +77,11 @@
             <form class="form-reservasi" id="reservationForm">
                 <div class="baris-input">
                     <div class="kotak-input">
+                        <label>NIK</label>
+                        <input type="tel" id="NIK" maxlength="16" required placeholder="Masukkan 16 digit NIK">
+                        <p id ="ErrorNIK" class ="error"></p>                      
+                    </div>
+                    <div class="kotak-input">
                         <label>Nama Lengkap</label>
                         <input type="text" id="NamaLengkap" required placeholder="Masukkan nama lengkap">
                         <p id="ErrorNama" class="error"></p>
@@ -85,11 +90,6 @@
                         <label>Nomor Telepon</label>
                         <input type="tel" id="NoHP" maxlength="13" required placeholder="08xxxxxxxxxx">
                         <p id ="ErrorHP" class ="error"></p>                      
-                    </div>
-                    <div class="kotak-input">
-                        <label>NIK</label>
-                        <input type="tel" id="NIK" maxlength="16" required placeholde="Masukkan NIK">
-                        <p id ="ErrorNIK" class ="error"></p>                      
                     </div>
                 </div>
                 <div class="kotak-input">
@@ -103,6 +103,7 @@
                         <option value = "liwen">Dr. Li Wen,Sp.T.H.T.B.K.L(Dokter Speasialis THT)</option>
                         <option value = "zhangwei">Dr. Zhang Wei,Sp.JP</option>
                     </select>
+                    <p id="infoJadwal" class="error" style="color:#2e4f4f;"></p>
                 </div>
                 <div class="baris-input">
                     <div class="kotak-input">
@@ -129,10 +130,10 @@
                     </div>
                 </div>
                     <div class="kotak-input">
-                    <label>Lokasi Praktek</label>
-                    <select id="lokasiSelect" required>
-                        <option value="">-- Pilih Lokasi --</option>
-                    </select>
+                    <label>Lokasi Praktik (terisi otomatis)</label>
+                    <input type="text" id="lokasiSelect" readonly required tabindex="-1"
+                           placeholder="Pilih dokter terlebih dahulu"
+                           style="background:#eef3f2; cursor:not-allowed;">
                     </div>
                 <div class="kotak-input">
                     <label>Keluhan</label>
@@ -184,7 +185,7 @@
             <div class="footer-col">
                 <h3>Layanan</h3>
                 <ul>
-                    <li><a href="#reservasi">Isi Resevasi</a></li>
+                    <li class="akses-pasien"><a href="#reservasi">Isi Reservasi</a></li>
                     <li><a href="#panduan">Panduan Pengguna</a></li>
                     <li><a href="reservasi.html">Lihat Pasien</a></li>
                 </ul>

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Zealth</title>
+    <title>Masuk - Zealth</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
     
@@ -27,16 +27,6 @@
             <form id="loginForm" class="login-form">
 
                 <div class="kotak-input">
-                    <label for="loginRole">Login Sebagai</label>
-                    <select id="loginRole" required>
-                        <option value="">Pilih jenis akun</option>
-                        <option value="dokter">Dokter</option>
-                        <option value="admin">Admin</option>
-                        <option value="pengguna">Pengguna</option>
-                    </select>
-                </div>
-
-                <div class="kotak-input">
                     <label for="loginEmail">Email</label>
                     <input
                         type="email"
@@ -48,11 +38,11 @@
                 </div>
 
                 <div class="kotak-input">
-                    <label for="loginPassword">Password</label>
+                    <label for="loginPassword">Kata Sandi</label>
                     <input
                         type="password"
                         id="loginPassword"
-                        placeholder="Masukkan password"
+                        placeholder="Masukkan kata sandi"
                         autocomplete="current-password"
                         required
                     >
@@ -65,7 +55,7 @@
 
                 <button type="submit"
                         class="tombol-hijau login-button">
-                    Login
+                    Masuk
                 </button>
 
             </form>

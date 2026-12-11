@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -40,7 +40,7 @@
                 <li><a href="service.html">Layanan</a></li>
                 <li><a href="doctor.html">Dokter</a></li>
                 <li><a href="about.html">Pusat Informasi</a></li>
-                <li><a href="reservasi.html">List Reservasi</a></li>
+                <li><a href="reservasi.html">Daftar Reservasi</a></li>
             </ul>
 
         </nav>
@@ -84,7 +84,7 @@
         <div class="doctor-action">
           <p class="price">Rp 200.000</p>
           <button onclick="toggleJadwal('jadwal-cindy')">Cek Jadwal</button>
-          <a href="service.html?doctor=cindy#reservasi">
+          <a class="akses-pasien" href="service.html?doctor=cindy#reservasi">
           <button >Buat Janji</button>
           </a>
         </div>
@@ -125,7 +125,7 @@
       <div class="doctor-action">
         <p class="price">Rp 250.000</p>
         <button onclick ="toggleJadwal('jadwal-kenny')">Cek Jadwal</button>
-        <a href="service.html?doctor=kenny#reservasi">
+        <a class="akses-pasien" href="service.html?doctor=kenny#reservasi">
           <button>Buat Janji</button>
         </a>
       </div>
@@ -167,7 +167,7 @@
       <div class="doctor-action">
         <p class="price">Rp 180.000</p>
         <button onclick ="toggleJadwal('jadwal-chrestella')">Cek Jadwal</button>
-        <a href="service.html?doctor=chrestella#reservasi">
+        <a class="akses-pasien" href="service.html?doctor=chrestella#reservasi">
         <button>Buat Janji</button>
         </a>
       </div>
@@ -209,7 +209,7 @@
       <div class="doctor-action" id ="liwen">
         <p class="price">Rp 300.000</p>
         <button onclick ="toggleJadwal('jadwal-randy')">Cek Jadwal</button>
-        <a href="service.html?doctor=randy#reservasi">
+        <a class="akses-pasien" href="service.html?doctor=randy#reservasi">
           <button>Buat Janji</button>
         </a>
       </div>
@@ -250,7 +250,7 @@
       <div class="doctor-action">
         <p class="price">Rp 300.000</p>
         <button onclick ="toggleJadwal('jadwal-liwen')">Cek Jadwal</button>
-        <a href="service.html?doctor=liwen#reservasi">
+        <a class="akses-pasien" href="service.html?doctor=liwen#reservasi">
         <button>Buat Janji</button>
         </a>
       </div>
@@ -291,7 +291,7 @@
       <div class="doctor-action">
         <p class="price">Rp 450.000</p>
         <button onclick ="toggleJadwal('jadwal-zhangwei')">Cek Jadwal</button>
-        <a href="service.html?doctor=zhangwei#reservasi">
+        <a class="akses-pasien" href="service.html?doctor=zhangwei#reservasi">
             <button>Buat Janji</button>
           </a>
       </div>
@@ -336,7 +336,7 @@
                 <h3>Layanan</h3>
                 <ul>
                     <li><a href="service.html#chat">Online</a></li>
-                    <li><a href="service.html#reservasi">Isi Resevasi</a></li>
+                    <li class="akses-pasien"><a href="service.html#reservasi">Isi Reservasi</a></li>
                     <li><a href="service.html#panduan">Panduan Pengguna</a></li>
                     <li><a href="reservasi.html">Lihat Pasien</a></li>
                 </ul>
