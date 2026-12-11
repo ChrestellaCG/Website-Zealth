@@ -320,8 +320,10 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
+        const nikInput = document.getElementById("nik");
         const data = {
             nama: document.getElementById("NamaLengkap").value.trim(),
+            nik: nikInput ? nikInput.value.trim() : "",
             dokter: dokterSelect.options[dokterSelect.selectedIndex].text,
             dokterId: dokterSelect.value,
             lokasi: lokasiSelect.value,
@@ -331,16 +333,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
         let reservasi = JSON.parse(localStorage.getItem("reservasi")) || [];
 
-        //  CEK APAKAH SUDAH ADA YANG BOOK
+        // CEK PENDAFTARAN GANDA (slot sama atau pasien/NIK sama pada jadwal tersebut)
         const sudahAda = reservasi.some(r =>
-            r.dokter === data.dokter &&
-            r.lokasi === data.lokasi &&
-            r.tanggal === data.tanggal &&
-            r.waktu === data.waktu
+            (r.dokter === data.dokter &&
+             r.lokasi === data.lokasi &&
+             r.tanggal === data.tanggal &&
+             r.waktu === data.waktu) ||
+            (data.nik && r.nik === data.nik && r.tanggal === data.tanggal && r.waktu === data.waktu) ||
+            (data.nik && r.nik === data.nik && r.dokter === data.dokter && r.tanggal === data.tanggal) ||
+            (r.nama.toLowerCase() === data.nama.toLowerCase() && r.dokter === data.dokter && r.tanggal === data.tanggal)
         );
 
         if (sudahAda) {
-            alert("Reservasi Sudah di book pasien lain");
+            alert("Pendaftaran ganda terdeteksi! Sistem menolak menyimpan reservasi Anda.");
             return;
         }
 
@@ -381,19 +386,13 @@ document.addEventListener("DOMContentLoaded", () => {
             const actionContainer = document.createElement("div");
             actionContainer.className = "aksi-reservasi";
 
-            const editButton = document.createElement("button");
-            editButton.textContent = "Ubah";
-            editButton.type = "button";
-            editButton.className = "btn-edit";
-            editButton.onclick = () => editData(index);
-
             const cancelButton = document.createElement("button");
             cancelButton.textContent = "Batal";
             cancelButton.type = "button";
             cancelButton.className = "btn-batal";
             cancelButton.onclick = () => batalReservasi(index);
 
-            actionContainer.append(editButton, cancelButton);
+            actionContainer.append(cancelButton);
             actionCell.appendChild(actionContainer);
 row.appendChild(actionCell);
             tbody.appendChild(row);
@@ -406,55 +405,6 @@ row.appendChild(actionCell);
         reservasi.splice(index, 1);
         localStorage.setItem("reservasi", JSON.stringify(reservasi));
         render();
-    }
-
-    function editData(index) {
-        const reservasi = getReservasi();
-        const data = reservasi[index];
-        const row = tbody.rows[index];
-        if (!data || !row) return;
-
-        row.innerHTML = `
-            <td><input type="text" id="editNama" aria-label="Nama pasien" required></td>
-            <td>${escapeHTML(data.dokter)}</td>
-            <td>${escapeHTML(data.lokasi)}</td>
-            <td>${escapeHTML(data.tanggal)}</td>
-            <td><input type="time" id="editWaktu" aria-label="Jam reservasi" required></td>
-            <td>
-                <button type="button" id="simpanEdit">Simpan</button>
-                <button type="button" id="batalEdit">Batal</button>
-            </td>`;
-        row.querySelector("#editNama").value = data.nama || "";
-        row.querySelector("#editWaktu").value = data.waktu || "";
-        row.querySelector("#simpanEdit").onclick = () => simpanData(index);
-        row.querySelector("#batalEdit").onclick = render;
-    }
-
-    function simpanData(index) {
-        const nama = document.getElementById("editNama").value.trim();
-        const waktu = document.getElementById("editWaktu").value;
-        if (!nama || !waktu) {
-            alert("Nama pasien dan jam reservasi wajib diisi.");
-            return;
-        }
-        const reservasi = getReservasi();
-        const target = reservasi[index];
-        const bentrok = reservasi.some((r, i) => i !== index &&
-            r.dokter === target.dokter && r.lokasi === target.lokasi &&
-            r.tanggal === target.tanggal && r.waktu === waktu);
-        if (bentrok) {
-            alert("Jam tersebut sudah digunakan pada reservasi lain.");
-            return;
-        }
-        reservasi[index] = { ...target, nama, waktu };
-        localStorage.setItem("reservasi", JSON.stringify(reservasi));
-        render();
-    }
-
-    function escapeHTML(value) {
-        return String(value ?? "").replace(/[&<>"']/g, char => ({
-            "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-        }[char]));
     }
 
     render();
@@ -472,6 +422,17 @@ const daftarAkunZealth = [
     { email: "dokter.demo@zealth.com", password: "Dokter01", role: "dokter" }
 ];
 
+const MAX_LOGIN_ATTEMPTS = 5;
+
+function setLoginLocked(locked) {
+    const emailInput = document.getElementById("loginEmail");
+    const passwordInput = document.getElementById("loginPassword");
+    const submitBtn = document.querySelector("#loginForm button[type='submit']");
+    if (emailInput) emailInput.disabled = locked;
+    if (passwordInput) passwordInput.disabled = locked;
+    if (submitBtn) submitBtn.disabled = locked;
+}
+
 function handleLogin(e) {
     e.preventDefault();
 
@@ -482,21 +443,33 @@ function handleLogin(e) {
 
     error.textContent = "";
 
+    let attempts = parseInt(localStorage.getItem("zealthLoginAttempts") || "0", 10);
+    if (attempts >= MAX_LOGIN_ATTEMPTS) {
+        setLoginLocked(true);
+        error.textContent = "Batas maksimal kesalahan login (5x) tercapai. Silakan coba lagi nanti.";
+        return;
+    }
+
     // Periksa apakah email terdaftar
     const akun = daftarAkunZealth.find(a => a.email.toLowerCase() === email);
-    if (!akun) {
-        error.textContent =
-            "Email tidak terdaftar, silakan datang ke rumah sakit terdekat untuk mendaftar.";
+    if (!akun || password !== akun.password) {
+        attempts += 1;
+        localStorage.setItem("zealthLoginAttempts", String(attempts));
+
+        if (attempts >= MAX_LOGIN_ATTEMPTS) {
+            setLoginLocked(true);
+            error.textContent = "Batas maksimal kesalahan login (5x) tercapai. Login dikunci.";
+        } else {
+            const sisa = MAX_LOGIN_ATTEMPTS - attempts;
+            error.textContent = !akun
+                ? `Email tidak terdaftar, silakan datang ke rumah sakit terdekat untuk mendaftar. (Sisa percobaan: ${sisa}x)`
+                : `Email atau kata sandi salah. (Sisa percobaan: ${sisa}x)`;
+        }
         return;
     }
 
-    // Email terdaftar, periksa kata sandi
-    if (password !== akun.password) {
-        error.textContent = "Email atau kata sandi salah.";
-        return;
-    }
-
-    // Login berhasil: role diambil dari data akun
+    // Login berhasil: reset penghitung kesalahan dan simpan sesi
+    localStorage.removeItem("zealthLoginAttempts");
     sessionStorage.setItem("zealthLogin", "true");
     sessionStorage.setItem("zealthUser", akun.email);
     sessionStorage.setItem("zealthRole", akun.role);
@@ -510,5 +483,13 @@ function handleLogin(e) {
 const loginForm = document.getElementById("loginForm");
 
 if (loginForm) {
+    const initialAttempts = parseInt(localStorage.getItem("zealthLoginAttempts") || "0", 10);
+    if (initialAttempts >= MAX_LOGIN_ATTEMPTS) {
+        setLoginLocked(true);
+        const error = document.getElementById("loginError");
+        if (error) {
+            error.textContent = "Batas maksimal kesalahan login (5x) tercapai. Login dikunci.";
+        }
+    }
     loginForm.addEventListener("submit", handleLogin);
 }
