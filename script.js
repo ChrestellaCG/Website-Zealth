@@ -1,6 +1,7 @@
 // Proteksi halaman: semua halaman selain login memerlukan sesi login pasien.
 document.addEventListener("DOMContentLoaded", () => {
-    const isLoginPage = window.location.pathname.toLowerCase().endsWith("login.html");
+    const path = window.location.pathname.toLowerCase();
+    const isLoginPage = path.endsWith("login.html") || path.endsWith("/login") || path.endsWith("/login/");
     if (!isLoginPage && sessionStorage.getItem("zealthLogin") !== "true") {
         window.location.replace("login.html");
         return;
