@@ -1,32 +1,9 @@
-// Proteksi halaman: semua halaman selain login memerlukan sesi admin.
+// Proteksi halaman: semua halaman selain login memerlukan sesi login pasien.
 document.addEventListener("DOMContentLoaded", () => {
     const isLoginPage = window.location.pathname.toLowerCase().endsWith("login.html");
     if (!isLoginPage && sessionStorage.getItem("zealthLogin") !== "true") {
         window.location.replace("login.html");
         return;
-    }
-});
-
-// Fitur reservasi hanya untuk pasien (dokter tidak melakukan reservasi untuk dirinya sendiri).
-// Tambahkan role lain ke daftar ini jika ingin diberi akses.
-const ROLE_BOLEH_RESERVASI = ["pasien"];
-
-function bolehReservasi() {
-    return ROLE_BOLEH_RESERVASI.includes(sessionStorage.getItem("zealthRole"));
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-    if (bolehReservasi()) return;
-
-    // Sembunyikan semua tombol/tautan menuju form reservasi
-    document.querySelectorAll(".akses-pasien").forEach(el => { el.style.display = "none"; });
-
-    // Ganti form reservasi dengan keterangan
-    const bagianReservasi = document.querySelector("section#reservasi");
-    if (bagianReservasi) {
-        bagianReservasi.innerHTML = `
-            <h2>Buat Reservasi</h2>
-            <p style="text-align:center;">Fitur reservasi hanya tersedia untuk akun pasien.</p>`;
     }
 });
 
@@ -306,11 +283,6 @@ document.addEventListener("DOMContentLoaded", () => {
     form.addEventListener("submit", function (e) {
         e.preventDefault();
 
-        if (!bolehReservasi()) {
-            alert("Fitur reservasi hanya tersedia untuk akun pasien.");
-            return;
-        }
-
         const dokterSelect = document.getElementById("doctorSelect");
         const lokasiSelect = document.getElementById("lokasiSelect");
         const tanggalInput = document.getElementById("tanggalReservasi");
@@ -414,12 +386,9 @@ row.appendChild(actionCell);
    LOGIN ZEALTH
 ============================= */
 
-// Daftar akun terdaftar. Role ditentukan dari data akun, bukan dipilih di halaman login.
-// Akun pasien dan dokter di bawah ini hanya akun demo untuk pengujian.
+// Daftar akun pasien terdaftar.
 const daftarAkunZealth = [
-    { email: "zealthadmin01.hospital@gmail.com", password: "HosAdm01", role: "admin" },
-    { email: "pasien.demo@zealth.com", password: "Pasien01", role: "pasien" },
-    { email: "dokter.demo@zealth.com", password: "Dokter01", role: "dokter" }
+    { email: "pasien.demo@zealth.com", password: "Pasien01", role: "pasien" }
 ];
 
 const MAX_LOGIN_ATTEMPTS = 5;
@@ -474,8 +443,8 @@ function handleLogin(e) {
     sessionStorage.setItem("zealthUser", akun.email);
     sessionStorage.setItem("zealthRole", akun.role);
 
-    // Admin ke pusat informasi, role lain ke beranda
-    window.location.href = akun.role === "admin" ? "about.html" : "index.html";
+    // Arahkan pasien ke beranda
+    window.location.href = "index.html";
 }
 
 
